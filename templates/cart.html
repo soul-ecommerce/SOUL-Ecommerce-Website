@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOUL - Shopping Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+    <h1>My Shopping Cart</h1>
+
+    {% if cart_items %}
+        <div class="cart-container">
+
+            {% for item in cart_items %}
+                <div class="cart-item">
+                    <img src="{{ url_for('static', filename='images/' + (item['image'] or '')) }}" alt="{{ item['name'] }}" class="cart-product-image">
+        <div class="cart-product-details">
+    <h3>{{ item.name }}</h3>
+    <p>Price: ₹{{ item.price }}</p>
+    <p>Size: {{ item.get('size', 'Not selected') }}</p>
+    <div class="cart-quantity">
+        <a href="{{ url_for('update_quantity', index=loop.index0, action='decrease') }}">−</a>
+
+        <span>{{ item.quantity }}</span>
+
+        <a href="{{ url_for('update_quantity', index=loop.index0, action='increase') }}">+</a>
+    </div>
+
+    <p>Subtotal: ₹{{ item.price|int * item.quantity }}</p>
+
+    <a href="{{ url_for('remove_from_cart', index=loop.index0) }}" class="remove-btn">
+        Remove
+    </a>
+</div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+        <div class="empty-cart">
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added anything yet.</p>
+            <a href="/" class="continue-shopping-btn">Start Shopping</a>
+        </div>
+    {% endif %}
+    {% if cart_items %}        
+<div class="cart-total">
+    <h2>Cart Total</h2>
+    <p>Total Amount: ₹{{ total_amount }}</p>
+</div>
+    <div class="cart-actions">
+    <a href="/" class="continue-shopping-btn">Continue Shopping</a>
+    <a href="/checkout" class="checkout-btn">Proceed to Checkout</a>
+</div>
+{% endif %}
+{% include 'newsletter.html' %}
+{% include 'footer.html' %}
+
+</body>
+</html>

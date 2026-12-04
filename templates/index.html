@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+    <title>SOUL - Store Of Unique Lifestyle</title>
+    
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>    
+<body>
+    {% include 'navbar.html' %}
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">WELCOME TO SOUL</span>
+            <h1>Elevate Your Lifestyle</h1>
+            <p>Everything You Love, All in One Place.</p>
+            <a href="#" class="shop-btn">Explore Collection</a>
+        </div>
+
+        <div class="hero-image">
+            <div class="hero-image-text">
+                <span>SOUL COLLECTION</span>
+                <h2>Style That Speaks.</h2>
+            </div>
+        </div>
+
+    </section>
+
+<!-- SOUL SPECIAL OFFER BANNER -->
+
+<section class="soul-offer-banner">
+
+    <div class="offer-petal petal-one"></div>
+    <div class="offer-petal petal-two"></div>
+    <div class="offer-petal petal-three"></div>
+    <div class="offer-petal petal-four"></div>
+    <div class="offer-petal petal-five"></div>
+    <div class="offer-petal petal-six"></div>
+
+    <div class="offer-content">
+
+        <p class="offer-small">LIMITED TIME OFFER</p>
+
+        <h2>
+            Up to <span>30% Off</span> - Selected Styles
+        </h2>
+
+        <a href="{{ url_for('category', name='men') }}"
+           class="offer-button">
+            Explore More
+        </a>
+
+    </div>
+
+</section>
+
+<!-- END OFFER BANNER -->
+
+    
+    <section class="categories-section">
+
+        <h2 class="section-title">Discover your style</h2>
+        <p class="category-subtitle">CURATED FOR YOUR LIFESTYLE</p>
+
+        <div class="category-container">
+             <a href="/category/men" class="category-card">
+                <img src="{{ url_for('static', filename='images/men.jpg') }}" alt="Men's Fashion">
+                             <h3>Men's Fashion</h3>
+                             <span>Explore Collection</span>
+                </a>  
+                
+                <a href="/category/women" class="category-card">
+                    <img src="{{ url_for('static', filename='images/women.jpg') }}" alt="Women's Fashion" class="img-top">
+                             <h3>Women's  Fashion</h3>
+                             <span>Explore collection</span>
+                </a>
+
+                <a href="/category/footwear" class="category-card">
+                    <img src="{{ url_for ('static', filename='images/footwear.jpg') }}" alt="Footwear">
+                              <h3>Footwear</h3>
+                              <span>Explore Collection</span>
+                </a>
+
+                <a href="/category/accessories" class="category-card">
+                    <img src="{{ url_for('static', filename='images/accessories.jpg') }}" alt="Accessories">
+                               <h3>Accessories</h3>
+                               <span>Explore Collection</span>
+                </a>
+            
+            </div>
+    </section>
+
+    <!--Special Collection Banner -->
+
+    <section class="collection-banner">
+        <img src="{{ url_for('static', filename='images/collection-banner.jpg') }}" alt="SOUL Special Collection">
+    </section>
+
+    <!--trending Products Section -->
+
+    <section class="trending-section">
+        <h2 class="section-title">Trending Now</h2>
+        <p class="trending-subtitle">MOST LOVED STYLE</p>
+
+        <div class="trending-container">
+            <div class="trending-card">
+                <img src="{{ url_for('static', filename='images/trending-shirt.jpg') }}" alt="Linen Shirt">
+                <h3>Linen Shirt</h3>
+                <div class="price-box">
+                    <span class="selling-price">₹1,299</span>
+                    <span class="mrp-price">2,599</span>
+                    <span class="discount">50% OFF</span>
+                </div>
+                <form action="/add_to_cart"
+                method="POST">
+                    <input type="hidden" name="product_name"
+                value="Linen Shirt">
+                    <input type="hidden" name="price"
+                value="1299">
+                    <input type="hidden" name="image" 
+                value="trending-shirt.jpg">
+                           
+            </form>
+                <a href="{{ url_for('category', name='men') }}">View Collection</a>
+            </div>
+
+            <div class="trending-card">
+                <img src="{{ url_for('static', filename='images/trending-shoes.jpg') }}" alt="Classic Sneakers">
+                <h3>Classic Sneakers</h3>
+                <div class="price-box">
+                    <span class="selling-price">₹2,199</span>
+                    <span class="mrp-price">₹4,399</span>
+                    <span class="discount">50% OFF</span>
+                </div>
+                  
+                <a href="/category/footwear">View Collection</a>
+            </div>
+
+            <div class="trending-card">
+                <img src=" {{ url_for('static', filename='images/trending-watch.jpg') }}" alt="Classic Watch">
+                <h3>Classic Watch</h3>
+                <div class="price-box">
+                    <span class="selling-price">₹1,599</span>
+                    <span class="mrp-price">₹3,199</span>
+                    <span class="discount">50% OFF</span>
+                </div>    
+                <a href="/category/accessories">View Collection</a>
+            </div>
+
+            <div class="trending-card">
+                <img src="{{ url_for('static', filename='images/trending-coord.jpg') }}" alt="Co-ord set">
+                <h3>Co-ord Set</h3>
+                <div class="price-box">
+                    <span class="selling-price">₹2,499</span>
+                    <span class="mrp-price">₹4,999</span>
+                    <span class="discount">50% OFF</span>
+                </div>    
+                <a href="/category/women">View Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose SOUL SEction -->
+     <section class="why-soul">
+        <h2>Why Choose SOUL?</h2>
+        <p class="why-subtitle">THE SOUL EXPERIENCE</p>
+
+        <div class="why-container">
+
+            <div class="why-card">
+                <h3>Premium Quality</h3>
+                <p>Carefully selected styles with quality you can trust.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Trendy Collection</h3>
+                <p>Discover modern fashion for every occasion.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Best Price</h3>
+                <p>Enjoy stylish products at affordable prices.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Easy Shopping</h3>
+                <p>A simple and smooth shopping experience.</p>
+            </div>
+        </div>
+     </section>
+
+     <!-- Customer Reviews Section -->
+     <section class="reviews-section">
+
+        <h2>What Our Customer Say</h2>
+        <p class="reviews-subtitle">CUSTOMER EXPERIENCES</p>
+
+        <div class="reviews-container">
+
+            <div class="reviews-card">
+                <div class="reviews-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Great quality and beautiful collection. I really liked the shopping experience."</p>
+                <h3>Smriti Mandhana</h3>
+                <span>Verified Customer</span>
+            </div>
+
+            <div class="reviews-card">
+                <div class="reviews-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Stylish products at good prices. Looking forward to exploring more."</p>
+                <h3>Virat Kohli</h3>
+                <span>Verified Customer</span>
+            </div>
+
+            <div class="reviews-card">
+                <div class="reviews-stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                <p>"Excellent quality and elegant designs. The products look even better in person."</p>
+                <h3>Sunil Chetri</h3>
+                <span>Verified Customer</span>
+            </div>
+        </div>
+     </section> 
+      {% include 'newsletter.html' %}
+     <!-- SOUL FOOTER -->
+      {% include 'footer.html' %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>  
+</body>
+</html>

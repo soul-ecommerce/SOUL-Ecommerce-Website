@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - SOUL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5F0E6;
+            color: #333;
+        }
+
+        .orders-page {
+            min-height: 100vh;
+            padding: 45px 20px;
+        }
+
+        .orders-container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .orders-container h1 {
+            text-align: center;
+            color: #17243B;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #E8DFCE;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .order-header h2 {
+            margin: 0;
+            color: #17243B;
+            font-size: 20px;
+        }
+
+        .order-status {
+            color: #228B22;
+            font-weight: bold;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-item img {
+            width: 105px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 9px;
+            background: #F5F0E6;
+        }
+
+        .product-info h3 {
+            margin: 0 0 10px;
+            color: #17243B;
+            font-size: 17px;
+        }
+
+        .product-info p {
+            margin: 6px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .order-details {
+            background: #FAF8F3;
+            padding: 18px;
+            border-radius: 9px;
+            margin-top: 20px;
+        }
+
+        .order-details p {
+            margin: 9px 0;
+            font-size: 14px;
+        }
+
+        .order-total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            color: #17243B;
+            margin-top: 20px;
+        }
+
+        .return-section {
+            margin-top: 18px;
+            padding: 15px;
+            background: #FAF8F3;
+            border-radius: 9px;
+        }
+
+        .return-section h4 {
+            margin: 0 0 12px;
+            color: #17243B;
+        }
+
+        .return-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .return-btn {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid #B59A5A;
+            color: #17243B;
+            background: white;
+            cursor: pointer;
+        }
+
+        .return-btn:hover {
+            background: #B59A5A;
+            color: white;
+        }
+
+        .return-note {
+            font-size: 12px;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        .empty-orders {
+            background: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .empty-orders h2 {
+            color: #17243B;
+        }
+
+        .home-link {
+            display: inline-block;
+            background: #17243B;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .product-item {
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .product-item img {
+                width: 85px;
+                height: 100px;
+            }
+
+            .order-card {
+                padding: 17px;
+            }
+
+            .return-buttons {
+                flex-direction: column;
+            }
+
+            .return-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="orders-page">
+    <div class="orders-container">
+
+        <h1>My Orders</h1>
+
+        {% if orders %}
+
+            {% for order in orders %}
+
+            <div class="order-card">
+
+                <div class="order-header">
+                    <h2>Order #{{ order['id'] }}</h2>
+                    <span class="order-status">{{ order['status'] }}</span>
+                </div>
+
+                <!-- ORDER TRACKING -->
+                <div class="order-tracking">
+                    <h3>Track Your Order</h3>
+
+                    {% set status_steps = ['Order Confirmed', 'Packed', 'Shipped', 'Delivered'] %}
+                    {% set current_status = status_steps.index(order['status']) if order['status'] in status_steps else -1 %}
+
+                    <div class="tracking-steps">
+
+                        <div class="tracking-step {% if current_status >= 0 %}active{% endif %}">
+                            <div class="step-circle">{% if current_status >= 0 %}✓{% else %}1{% endif %}</div>
+                            <span>Confirmed</span>
+                        </div>
+
+                        <div class="tracking-line {% if current_status >= 1 %}active{% endif %}"></div>
+
+                        <div class="tracking-step {% if current_status >= 1 %}active{% endif %}">
+                            <div class="step-circle">{% if current_status >= 1 %}✓{% else %}2{% endif %}</div>
+                            <span>Packed</span>
+                        </div>
+
+                        <div class="tracking-line {% if current_status >= 2 %}active{% endif %}"></div>
+
+                        <div class="tracking-step {% if current_status >= 2 %}active{% endif %}">
+                            <div class="step-circle">{% if current_status >= 2 %}✓{% else %}3{% endif %}</div>
+                            <span>Shipped</span>
+                        </div>
+
+                        <div class="tracking-line {% if current_status >= 3 %}active{% endif %}"></div>
+
+                        <div class="tracking-step {% if current_status >= 3 %}active{% endif %}">
+                            <div class="step-circle">{% if current_status >= 3 %}✓{% else %}4{% endif %}</div>
+                            <span>Delivered</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="order-extra-info">
+                    <p><strong>Payment Method:</strong> {{ order['payment_method'] }}</p>
+                    <p><strong>Estimated Delivery:</strong> Within 5–7 Days</p>
+                </div>
+
+                <!-- ORDER PRODUCTS -->
+                {% for item in order['items'] %}
+
+                <div class="product-item">
+
+                    {% if item['image'] %}
+                    <img src="{{ url_for('static', filename='images/' + item['image']) }}"
+                         alt="{{ item['product_name'] }}">
+                    {% endif %}
+
+                    <div class="product-info">
+                        <h3>{{ item['product_name'] }}</h3>
+
+                        <p>Price: ₹{{ item['price'] }}</p>
+                        <p>Quantity: {{ item['quantity'] }}</p>
+
+                        <p>
+                            Subtotal:
+                            ₹{{ item['price'] * item['quantity'] }}
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- RETURN / EXCHANGE OPTIONS -->
+
+{% for r in item['return_requests'] %}
+
+<div class="return-section">
+
+    <h3>Return / Exchange Update</h3>
+
+    <p><strong>Request Type:</strong> {{ r['request_type'] }}</p>
+
+    <p><strong>Reason:</strong> {{ r['reason'] }}</p>
+
+    <p><strong>Request Status:</strong> {{ r['status'] }}</p>
+
+    <p><strong>Admin Note:</strong>
+        {{ r['admin_note'] or 'No update yet' }}
+    </p>
+
+    {% if r['refund_amount'] and r['refund_amount'] > 0 %}
+        <p>
+            <strong>Refund Amount:</strong>
+            ₹{{ r['refund_amount'] }}
+        </p>
+    {% endif %}
+
+    {% if r['status'] == 'Refund Processed' %}
+        <p style="color:green;font-weight:bold;">
+            Demo Refund Processed Successfully
+        </p>
+    {% elif r['status'] == 'Approved' %}
+        <p style="color:green;font-weight:bold;">
+            Your Request has been Approved.
+        </p>
+    {% elif r['status'] == 'Rejected' %}
+        <p style="color:red;font-weight:bold;">
+            Your Request has been Rejected.
+        </p>
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+                {% if order['status'] == 'Delivered' %}
+
+                <div class="return-section">
+
+                    <h4>Return & Exchange</h4>
+
+                    <div class="return-buttons">
+
+                        <a class="return-btn"
+                           href="/return-exchange/{{ order['id'] }}/{{ item['id'] }}?type=Return">
+                            Return Product
+                        </a>
+
+                        <a class="return-btn"
+                           href="/return-exchange/{{ order['id'] }}/{{ item['id'] }}?type=Exchange">
+                            Exchange Product
+                        </a>
+
+                        <a class="return-btn"
+                           href="/return-exchange/{{ order['id'] }}/{{ item['id'] }}?type=Damaged">
+                            Report Damaged Product
+                        </a>
+
+                    </div>
+
+                    <p class="return-note">
+                        Return or exchange requests are subject to admin review.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+                {% endfor %}
+
+                <!-- ORDER DETAILS -->
+                <div class="order-details">
+
+                    <p>
+                        <strong>Delivery Address:</strong>
+                        {{ order['address'] }}
+                    </p>
+
+                    <p>
+                        <strong>Order Date:</strong>
+                        {{ order['created_at'] }}
+                    </p>
+
+                </div>
+
+                <div class="order-total">
+                    Total Amount: ₹{{ order['total'] }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-orders">
+                <h2>No Orders Yet</h2>
+                <p>You haven't placed any orders yet.</p>
+
+                <a href="{{ url_for('home') }}" class="home-link">
+                    Start Shopping
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% include 'newsletter.html' %}
+{% include 'footer.html' %}
+
+</body>
+</html>

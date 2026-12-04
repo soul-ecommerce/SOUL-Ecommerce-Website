@@ -1,0 +1,76 @@
+ <footer class="footer-section">
+
+        <div class="footer-container">
+
+            <!-- Brand and Contact -->
+             <div class="footer-brand">
+
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="SOUL Logo">
+
+                <h3>Contact</h3>
+
+                <p><strong>Address:</strong>Ganpati Nagar, Street No. 2, Balod</p>
+
+                <p><strong>Phone:</strong> +12234567 / (+91) 1234567890</p>
+
+                <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                       <a href="#" target="_blank">
+                        <img src="{{ url_for('static', filename='images/instagram.png') }}" alt="Instagram">
+                       </a>
+
+                       <a href="#" target="_blank">
+                        <img src="{{ url_for('static', filename='images/facebook.png') }}" alt="Facebook">
+                       </a>
+
+                       <a href="#" target="_blank">
+                        <img src="{{ url_for('static', filename='images/youtube.png') }}" alt="YouTube">
+                      </a>
+                  </div>
+                 </div>
+                </div>
+
+             <!-- About -->
+              <div class="footer-links">
+                <h3>About</h3>
+                <a href="#">About Us</a>
+                <a href="#">Delivery Information</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Contact Us</a>
+                </div>
+
+                <!-- My Account -->
+                 <div class="footer-links">
+                    <a href="{{ url_for('account') }}" class="account-link">My Account</a>
+                    <a href="/login">Sign In</a>
+                    <a href="/cart">View Cart</a>
+                    <a href="#">My Wishlist</a>
+                    <a href="#">Track My Order</a>
+                    <a href="#">Help</a>
+                 </div>
+
+                 <!-- Payments -->
+                  <div class="footer-payments">
+                    <h3>Payments</h3>
+                    <p>Secure Payment Options</p>
+
+                    <div class="payment-methods">
+                      <img src="{{ url_for('static', filename='images/upi.png') }}" alt="UPI">
+                      <img src="{{ url_for('static', filename='images/visa.png') }}" alt="Visa">
+                      <img src="{{ url_for('static', filename='images/mastercard.png') }}" alt="Mastercard">
+                      <img src="{{ url_for('static', filename='images/maestro.png') }}" alt="Maestro">
+                    </div>       
+                    
+                  </div>
+        
+              </div>
+
+              <div class="footer-bottoms">
+                <p>&copy; 2026 SOUL - Store Of Unique Lifestyle. All Rights Reserved.</p>
+              </div>
+        </div>
+      </footer>
