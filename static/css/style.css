@@ -422,9 +422,10 @@ a.shop-btn:hover {
 .category-card img {
     width: 100%;
     height: 230px;
-    object-fit: cover;
-    object-position: top;
+    object-fit: contain;
+    object-position: center;
     display: block;
+    background: #FFFFFF;
 }
 
 .category-card h3 {
