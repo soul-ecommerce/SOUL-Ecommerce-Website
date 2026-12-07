@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUL - Verify OTP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <h1>SOUL</h1>
+            <p>Store Of Unique Lifestyle</p>
+
+            <h2>Verify OTP</h2>
+            <p>Your Demo OTP is:</p>
+
+            <h2>{{ otp }}</h2>
+
+            <form action="/verify-otp" method="POST">
+                <label>Enter OTP</label>
+                <input type="text" name="otp"
+                       placeholder="Enter 6-digit OTP"
+                       maxlength="6" required>
+
+                <button type="submit">Verify OTP</button>
+            </form>
+
+            <a href="/login">Back to Login</a>
+
+        </div>
+    </div>
+
+</body>
+</html>

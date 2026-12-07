@@ -1,0 +1,136 @@
+
+<section class="soul-newsletter">
+
+    <div class="newsletter-content">
+
+        <div class="newsletter-text">
+            <h2>Sign Up For Newsletters</h2>
+
+            <p>
+                Get E-mail updates about our latest collections and
+                <span>special offers.</span>
+            </p>
+        </div>
+
+        <form class="newsletter-form">
+
+            <input
+                type="email"
+                placeholder="Your email address"
+                required
+            >
+
+            <button type="submit">
+                Sign Up
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<style>
+.soul-newsletter {
+    width: 100%;
+    background: #382216;
+    padding: 42px 5.3%;
+    margin-top: 65px;
+    color: #fff;
+}
+
+.newsletter-content {
+    max-width: 1450px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.newsletter-text h2 {
+    font-size: 29px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.newsletter-text p {
+    font-size: 16px;
+    color: #e4d8cb;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.newsletter-text p span {
+    color: #d7ad70;
+    font-weight: bold;
+}
+
+.newsletter-form {
+    display: flex;
+    width: 48%;
+    max-width: 550px;
+    min-width: 320px;
+    height: 60px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 22px;
+    border: none;
+    outline: none;
+    background: #faf7f1;
+    color: #382216;
+    font-size: 15px;
+    border-radius: 5px 0 0 5px;
+}
+
+.newsletter-form input::placeholder {
+    color: #8a7c70;
+}
+
+.newsletter-form button {
+    padding: 0 32px;
+    border: none;
+    background: #d9b783;
+    color: #382216;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    transition: 0.3s;
+}
+
+.newsletter-form button:hover {
+    background: #f0d5a8;
+}
+
+@media(max-width: 750px) {
+    .soul-newsletter {
+        padding: 32px 20px;
+    }
+
+    .newsletter-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .newsletter-text h2 {
+        font-size: 23px;
+    }
+
+    .newsletter-form {
+        width: 100%;
+        min-width: 0;
+        height: 52px;
+    }
+
+    .newsletter-form button {
+        padding: 0 18px;
+    }
+}
+</style>
