@@ -12,6 +12,8 @@ app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024
 
 ALLOWED_IMAGE_EXTENSIONS = {'jpg', 'jpeg', 'png', 'webp'}
 app.secret_key = os.environ.get('SECRET_KEY', 'soul-local-development-key')
+# Initialize Database on Render
+init_db()
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -846,7 +848,6 @@ def search_products():
         products=products,
         category='Search Results'
     )
-init_db()
 
 if __name__ == '__main__':
     app.run(debug=True)
